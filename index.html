@@ -159,6 +159,35 @@
         width: 90%;
       }
     }
+
+.carrusel {
+ width: 90%;
+ margin: 30px auto;
+ text-align: center;
+}
+
+.carrusel img {
+ width: 100%;
+ max-height: 450px;
+ object-fit: cover;
+ border-radius: 15px;
+}
+
+.botones-carrusel {
+ margin-top: 15px;
+}
+
+.botones-carrusel button {
+ padding: 10px 20px;
+ margin: 5px;
+ border: none;
+ border-radius: 10px;
+ background-color: #ff914d;
+ color: white;
+ cursor: pointer;
+}
+
+
   </style>
 </head>
 <body>
@@ -186,7 +215,18 @@
       <button onclick="mostrarMensaje()">Buscar cuidador</button>
     </div>
 
-    <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1000&auto=format&fit=crop" alt="Perro feliz">
+<section class="carrusel">
+
+ <img id="imagen-carrusel"
+   src="https://images.unsplash.com/photo-1517849845537-4d257902454a"
+   alt="Mascotas">
+
+ <div class="botones-carrusel">
+   <button onclick="anterior()">⟨</button>
+   <button onclick="siguiente()">⟩</button>
+ </div>
+
+</section>
   </section>
 
   <section class="features">
@@ -233,6 +273,47 @@
       alert('La descarga comenzará pronto 📲');
     }
   </script>
+
+<script>
+
+const imagenes = [
+
+'https://images.unsplash.com/photo-1517849845537-4d257902454a',
+
+'https://images.unsplash.com/photo-1518791841217-8f162f1e1131',
+
+'https://images.unsplash.com/photo-1548199973-03cce0bbc87b'
+
+];
+
+let posicion = 0;
+
+function siguiente() {
+
+ posicion++;
+
+ if(posicion >= imagenes.length) {
+   posicion = 0;
+ }
+
+ document.getElementById('imagen-carrusel').src = imagenes[posicion];
+
+}
+
+function anterior() {
+
+ posicion--;
+
+ if(posicion < 0) {
+   posicion = imagenes.length - 1;
+ }
+
+ document.getElementById('imagen-carrusel').src = imagenes[posicion];
+
+}
+
+</script>
+
 
 </body>
 </html>
